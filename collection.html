@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection - MARC PEREZ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">MARC PEREZ</h1>
+<ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="collection.html" class="active">Collection</a></li>
+                <li><a href="catalog.html">Catalogue</a></li>
+                <li><a href="about.html">À Propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mini Cart Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Votre panier est vide</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">€0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <h1>Notre Collection</h1>
+        <p>Découvrez nos modèles exclusifs de montres de luxe MARC PEREZ</p>
+    </header>
+
+    <main>
+        <section class="collection-filters">
+            <div class="filter-group">
+                <label for="category">Catégorie:</label>
+                <select id="category">
+                    <option value="all">Toutes</option>
+                    <option value="classic">Classique</option>
+                    <option value="sport">Sport</option>
+                    <option value="luxury">Prestige</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="price">Prix:</label>
+                <select id="price">
+                    <option value="all">Tous les prix</option>
+                    <option value="under1000">Moins de €1,000</option>
+                    <option value="1000-2000">€1,000 - €2,000</option>
+                    <option value="over2000">Plus de €2,000</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="watches-collection">
+            <div class="collection-grid">
+                <div class="watch-item" data-category="classic" data-price="1200">
+                    <img src="image/5.jpg" alt="Montre Classique 1">
+                    <h3>Élégance Noire</h3>
+                    <p>Cadran noir, bracelet cuir, mouvement automatique</p>
+                    <span class="price">€1,200</span>
+                    <button class="btn-primary" onclick="addToCart('Élégance Noire', 1200)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-item" data-category="classic" data-price="1500">
+                    <img src="image/4.jpg" alt="Montre Classique 2">
+                    <h3>Tradition Or</h3>
+                    <p>Cadran doré, bracelet métal, chronographe</p>
+                    <span class="price">€1,500</span>
+                    <button class="btn-primary" onclick="addToCart('Tradition Or', 1500)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-item" data-category="sport" data-price="1800">
+                    <img src="image/1.jpg" alt="Montre Sport 1">
+                    <h3>Aventure Pro</h3>
+                    <p>Étanche 200m, chronomètre, bracelet caoutchouc</p>
+                    <span class="price">€1,800</span>
+                    <button class="btn-primary" onclick="addToCart('Aventure Pro', 1800)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-item" data-category="sport" data-price="2200">
+                    <img src="image/5.jpg" alt="Montre Sport 2">
+                    <h3>Extrême Series</h3>
+                    <p>GPS intégré, altimètre, résistance aux chocs</p>
+                    <span class="price">€2,200</span>
+                    <button class="btn-primary" onclick="addToCart('Extrême Series', 2200)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-item" data-category="luxury" data-price="3500">
+                    <img src="image/11.jpg" alt="Montre de Luxe 1">
+                    <h3>Prestige Diamant</h3>
+                    <p>Cadran saphir, diamants, mouvement suisse</p>
+                    <span class="price">€3,500</span>
+                    <button class="btn-primary" onclick="addToCart('Prestige Diamant', 3500)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-item" data-category="luxury" data-price="5000">
+                    <img src="image/8.jpg" alt="Montre de Luxe 2">
+                    <h3>Collection Limitée</h3>
+                    <p>Édition numérotée, or 18k, mécanisme exclusif</p>
+                    <span class="price">€5,000</span>
+                    <button class="btn-primary" onclick="addToCart('Collection Limitée', 5000)">Ajouter au Panier</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MARC PEREZ</h3>
+                <p>L'art de mesurer le temps avec élégance</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+<p>Email: hemeirmina@gmail.com</p>
+                <p>Tél: +237 675 091 499</p>
+                <p>Adresse: Douala, Cameroun</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MARC PEREZ. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

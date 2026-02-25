@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - MARC PEREZ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Catalogue Specific Styles */
+        .catalog-cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2C3E50, #34495E);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .catalog-cover .logo {
+            font-size: 4rem;
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .catalog-cover h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .catalog-cover .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .catalog-cover .year {
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #E74C3C, #C0392B);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .catalog-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .catalog-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #E74C3C;
+        }
+
+        .category-title h2 {
+            font-size: 2rem;
+            color: #2C3E50;
+        }
+
+        .category-title .icon {
+            width: 50px;
+            height: 50px;
+            background: #E74C3C;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .catalog-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            page-break-inside: avoid;
+        }
+
+.catalog-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .catalog-item:hover .catalog-item-image {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .catalog-item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f8f9fa;
+            transition: transform 0.5s ease;
+        }
+
+        .catalog-item-content {
+            padding: 1.5rem;
+        }
+
+        .catalog-item h3 {
+            color: #2C3E50;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .catalog-item .description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .catalog-item .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #E74C3C;
+            margin-bottom: 1rem;
+        }
+
+        .catalog-item .btn-primary {
+            width: 100%;
+            text-align: center;
+        }
+
+        .catalog-footer {
+            background: linear-gradient(135deg, #2C3E50, #34495E);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .catalog-footer h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .catalog-footer p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .contact-items {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            color: #E74C3C;
+        }
+
+        /* Print Styles */
+        @media print {
+            .print-btn,
+            .navbar,
+            .btn-primary {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .catalog-cover {
+                background: white !important;
+                color: #2C3E50 !important;
+                min-height: auto;
+                padding: 2rem;
+            }
+
+            .catalog-cover .logo {
+                color: #2C3E50;
+            }
+
+            .catalog-item {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .catalog-footer {
+                background: white !important;
+                color: #2C3E50 !important;
+                padding: 2rem;
+            }
+
+            .contact-item i {
+                color: #2C3E50;
+            }
+
+            @page {
+                margin: 1cm;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .catalog-cover .logo {
+                font-size: 2.5rem;
+            }
+
+            .catalog-cover h1 {
+                font-size: 2rem;
+            }
+
+.print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #2C3E50, #34495E);
+                flex-direction: column;
+                padding: 0;
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+            }
+            
+            .nav-menu a {
+                display: block;
+                padding: 1rem 2rem;
+                width: 100%;
+                text-align: left;
+            }
+            
+            .nav-container {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">MARC PEREZ</h1>
+            <button class="menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="collection.html">Collection</a></li>
+                <li><a href="catalog.html" class="active">Catalogue</a></li>
+                <li><a href="about.html">À Propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Changer le thème">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mini Cart Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Votre panier est vide</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">€0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Imprimer le Catalogue
+    </button>
+
+    <!-- Page de couverture -->
+    <div class="catalog-cover">
+        <h1 class="logo">MARC PEREZ</h1>
+        <h1>Catalogue de Montres</h1>
+        <p class="subtitle">L'Art du Temps - Collection 2025</p>
+        <p class="year">Montres de Luxe - Qualité Suisse</p>
+    </div>
+
+    <!-- Section Catalogue -->
+    <main>
+        <!-- Catégorie Classique -->
+        <section class="catalog-section">
+            <div class="catalog-category">
+                <div class="category-title">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <h2>Collection Classique</h2>
+                </div>
+                <div class="catalog-grid">
+<div class="catalog-item">
+                        <img src="image/2.jpg" alt="Collection Classique" class="catalog-item-image" onclick="openProductModal('Collection Classique')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Collection Classique</h3>
+                            <p class="description">Élégance intemporelle pour les occasions spéciales.</p>
+                            <span class="price">€1,200</span>
+                            <button class="btn-secondary" onclick="openProductModal('Collection Classique')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Collection Classique', 1200)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+<div class="catalog-item">
+                        <img src="image/5.jpg" alt="Élégance Noire" class="catalog-item-image" onclick="openProductModal('Élégance Noire')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Élégance Noire</h3>
+                            <p class="description">Cadran noir élégant.</p>
+                            <span class="price">€1,200</span>
+                            <button class="btn-secondary" onclick="openProductModal('Élégance Noire')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Élégance Noire', 1200)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalog-item">
+                        <img src="image/4.jpg" alt="Tradition Or" class="catalog-item-image" onclick="openProductModal('Tradition Or')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Tradition Or</h3>
+                            <p class="description">Cadran doré intemporel.</p>
+                            <span class="price">€1,500</span>
+                            <button class="btn-secondary" onclick="openProductModal('Tradition Or')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Tradition Or', 1500)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catégorie Sport -->
+        <section class="catalog-section">
+            <div class="catalog-category">
+                <div class="category-title">
+                    <div class="icon"><i class="fas fa-running"></i></div>
+                    <h2>Collection Sport</h2>
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-item">
+                        <img src="image/3.jpg" alt="Collection Sport" class="catalog-item-image" onclick="openProductModal('Collection Sport')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Collection Sport</h3>
+                            <p class="description">Performance et style.</p>
+                            <span class="price">€1,500</span>
+                            <button class="btn-secondary" onclick="openProductModal('Collection Sport')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Collection Sport', 1500)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalog-item">
+                        <img src="image/1.jpg" alt="Aventure Pro" class="catalog-item-image" onclick="openProductModal('Aventure Pro')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Aventure Pro</h3>
+                            <p class="description">Étanche jusqu'à 200m.</p>
+                            <span class="price">€1,800</span>
+                            <button class="btn-secondary" onclick="openProductModal('Aventure Pro')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Aventure Pro', 1800)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalog-item">
+                        <img src="image/5.jpg" alt="Extrême Series" class="catalog-item-image" onclick="openProductModal('Extrême Series')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Extrême Series</h3>
+                            <p class="description">GPS intégré.</p>
+                            <span class="price">€2,200</span>
+                            <button class="btn-secondary" onclick="openProductModal('Extrême Series')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Extrême Series', 2200)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catégorie Prestige -->
+        <section class="catalog-section">
+            <div class="catalog-category">
+                <div class="category-title">
+                    <div class="icon"><i class="fas fa-crown"></i></div>
+                    <h2>Collection Prestige</h2>
+                </div>
+                <div class="catalog-grid">
+                    <div class="catalog-item">
+                        <img src="image/6.jpg" alt="Collection Prestige" class="catalog-item-image" onclick="openProductModal('Collection Prestige')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Collection Prestige</h3>
+                            <p class="description">Excellence artisanale.</p>
+                            <span class="price">€3,000</span>
+                            <button class="btn-secondary" onclick="openProductModal('Collection Prestige')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Collection Prestige', 3000)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalog-item">
+                        <img src="image/11.jpg" alt="Prestige Diamant" class="catalog-item-image" onclick="openProductModal('Prestige Diamant')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Prestige Diamant</h3>
+                            <p class="description">Diamants sélectionnés.</p>
+                            <span class="price">€3,500</span>
+                            <button class="btn-secondary" onclick="openProductModal('Prestige Diamant')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Prestige Diamant', 3500)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalog-item">
+                        <img src="image/8.jpg" alt="Collection Limitée" class="catalog-item-image" onclick="openProductModal('Collection Limitée')" style="cursor:pointer;">
+                        <div class="catalog-item-content">
+                            <h3>Collection Limitée</h3>
+                            <p class="description">Édition numérotée.</p>
+                            <span class="price">€5,000</span>
+                            <button class="btn-secondary" onclick="openProductModal('Collection Limitée')">
+                                <i class="fas fa-eye"></i> Voir Détails
+                            </button>
+                            <button class="btn-primary" onclick="addToCart('Collection Limitée', 5000)">
+                                <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page du catalogue -->
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Montre" class="modal-image">
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <button id="modalAddToCart" class="btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Ajouter au Panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 20px;
+            position: relative;
+            animation: slideIn 0.4s ease;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: #333;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #E74C3C;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-info h2 {
+            font-size: 2rem;
+            color: #2C3E50;
+            margin-bottom: 1rem;
+        }
+
+        .modal-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #E74C3C;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-image {
+                min-height: 250px;
+            }
+
+            .modal-info {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <script>
+        // Product data
+        const products = {
+            'Collection Classique': {
+                image: 'image/2.jpg',
+                description: 'Élégance intemporelle pour les occasions spéciales. Mouvement automatique suisse, cadran raffiné et bracelet en cuir italien de qualité supérieure.',
+                price: 1200
+            },
+            'Élégance Noire': {
+                image: 'image/5.jpg',
+                description: 'Cadran noir élégant, bracelet cuir noir, mouvement automatique de précision. Parfait pour les soirées et événements formels.',
+                price: 1200
+            },
+            'Tradition Or': {
+                image: 'image/4.jpg',
+                description: 'Cadran doré intemporel, bracelet métal premium, fonction chronographe. L\'alliance parfaite entre tradition et modernité.',
+                price: 1500
+            },
+            'Collection Sport': {
+                image: 'image/3.jpg',
+                description: 'Performance et style pour les aventuriers modernes. Design dynamique, matériaux robustes et résistance exceptionnelle.',
+                price: 1500
+            },
+            'Aventure Pro': {
+                image: 'image/1.jpg',
+                description: 'Étanche jusqu\'à 200m, certifié chronomètre, bracelet caoutchouc haute résistance. Idéale pour les sports extrêmes et la plongée.',
+                price: 1800
+            },
+            'Extrême Series': {
+                image: 'image/5.jpg',
+                description: 'GPS intégré, altimètre et baromètre. Résistance aux chocs et aux températures extrêmes. Pour les explorateurs urbains.',
+                price: 2200
+            },
+            'Collection Prestige': {
+                image: 'image/6.jpg',
+                description: 'Excellence artisanale et matériaux précieux. Mouvement suisse de haute horlogerie, matériaux nobles pour une montre d\'exception.',
+                price: 3000
+            },
+            'Prestige Diamant': {
+                image: 'image/11.jpg',
+                description: 'Cadran saphir inrayable, diamants sélectionnés, mouvement suisse de prestige. L\'incarnation du luxe absolu.',
+                price: 3500
+            },
+            'Collection Limitée': {
+                image: 'image/8.jpg',
+                description: 'Édition numérotée exclusive, or 18 carats, mécanisme exclusif MARC PEREZ. Série limitée à 100 pièces dans le monde.',
+                price: 5000
+            }
+        };
+
+        function openProductModal(name) {
+            const product = products[name];
+            if (!product) return;
+
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalDescription').textContent = product.description;
+            document.getElementById('modalPrice').textContent = '€' + product.price.toLocaleString();
+            document.getElementById('modalAddToCart').onclick = function() {
+                addToCart(name, product.price);
+                closeModal();
+            };
+
+            document.getElementById('productModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Mobile menu toggle function
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+    </script>
+
+    <footer class="catalog-footer">
+        <h2>Contactez-Nous</h2>
+        <p>Pour toute commande ou demande d'information</p>
+        <div class="contact-items">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>hemeirmina@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+237 675 091 499</span>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>+237 675 091 499</span>
+            </div>
+        </div>
+        <p style="margin-top: 3rem; opacity: 0.7;">&copy; 2025 MARC PEREZ. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

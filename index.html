@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARC PEREZ - Montres de Luxe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">MARC PEREZ</h1>
+            <ul class="nav-menu">
+<li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="collection.html">Collection</a></li>
+                <li><a href="catalog.html">Catalogue</a></li>
+                <li><a href="about.html">À Propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Changer le thème">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mini Cart Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Votre panier est vide</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">€0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h2>L'Art du Temps</h2>
+            <p>Découvrez notre collection exclusive de montres de luxe MARC PEREZ</p>
+            <a href="collection.html" class="btn-primary">Voir la Collection</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="featured-watches">
+            <h2>Modèles Phares</h2>
+            <div class="watches-grid">
+                <div class="watch-card">
+                    <img src="image/2.jpg" alt="Montre Classique">
+                    <h3>Collection Classique</h3>
+                    <p>Élégance intemporelle pour les occasions spéciales</p>
+                    <span class="price">€1,200</span>
+                    <button class="btn-secondary" onclick="addToCart('Collection Classique', 1200)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-card">
+                    <img src="image/3.jpg" alt="Montre Sport">
+                    <h3>Collection Sport</h3>
+                    <p>Performance et style pour les aventuriers modernes</p>
+                    <span class="price">€1,500</span>
+                    <button class="btn-secondary" onclick="addToCart('Collection Sport', 1500)">Ajouter au Panier</button>
+                </div>
+                <div class="watch-card">
+                    <img src="image/6.jpg" alt="Montre de Luxe">
+                    <h3>Collection Prestige</h3>
+                    <p>Excellence artisanale et matériaux précieux</p>
+                    <span class="price">€3,000</span>
+                    <button class="btn-secondary" onclick="addToCart('Collection Prestige', 3000)">Ajouter au Panier</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Pourquoi Choisir MARC PEREZ?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-gem"></i>
+                    <h3>Qualité Exceptionnelle</h3>
+                    <p>Mouvements suisses de précision et matériaux premium</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantie 5 Ans</h3>
+                    <p>Service après-vente et garantie internationale</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h3>Livraison Gratuite</h3>
+                    <p>Expédition sécurisée dans le monde entier</p>
+                </div>
+                <div class="feature">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Commande Facile</h3>
+                    <p>Commandez directement via WhatsApp</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MARC PEREZ</h3>
+                <p>L'art de mesurer le temps avec élégance</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+<p>Email: hemeirmina@gmail.com</p>
+                <p>Tél: +237 675 091 499</p>
+                <p>Adresse: Douala, Cameroun</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MARC PEREZ. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
